@@ -74,9 +74,17 @@ class Granite4ToolParser(ToolParser):
     def _collect_results(
         self, text_segments: list[str], tc_segments: list[str], cls: type[FuncT]
     ) -> tuple[str, list[FuncT]]:
-        tool_calls_json: list[dict[str, Any]] = [
-            json.loads(tc_text) for tc_text in tc_segments
-        ]
+        tool_calls_json: list[dict[str, Any]] = []
+        for tc_text in tc_segments:
+            try:
+                tool_calls_json.append(json.loads(tc_text))
+            except json.JSONDecodeError:
+                logger.debug(
+                    "Failed to parse tool_call segment as JSON. "
+                    "Raw segment (repr): %r",
+                    tc_text,
+                )
+                raise
         tool_calls = []
         for tc in tool_calls_json:
             assert isinstance(tc, dict)
