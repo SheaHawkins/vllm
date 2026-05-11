@@ -79,7 +79,7 @@ class Granite4ToolParser(ToolParser):
             try:
                 tool_calls_json.append(json.loads(tc_text))
             except json.JSONDecodeError:
-                logger.debug(
+                logger.info(
                     "Failed to parse tool_call segment as JSON. "
                     "Raw segment (repr): %r",
                     tc_text,
